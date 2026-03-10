@@ -1,0 +1,15 @@
+[
+  {
+    "task_id": "668825f80a642802bdfeadfa",
+    "answer_type": "multipleChoice",
+    "category": "Humanities/Social Science",
+    "expected": "D",
+    "predicted": "choices provided, the condition that critical-level views violate must be one of these five. From the answer choices, only \"Weak Quality Addition\" (option E) matches one of the five conditions in the sixth theorem.",
+    "correct": false,
+    "run_id": "run-c3baae5d6a6d",
+    "cost": 1.4019599999999999,
+    "duration": 68.54471492767334,
+    "agents": 1,
+    "error": ""
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "task_id": "3627a8be-a77f-41bb-b807-7e1bd4c0ebdf",
+    "level": 2,
+    "expected": "142",
+    "predicted": "142",
+    "correct": true,
+    "run_id": "run-caa6e14acc2d",
+    "cost": 0.311548,
+    "duration": 105.85687398910522,
+    "agents": 3,
+    "error": ""
+  }
+]

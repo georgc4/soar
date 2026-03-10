@@ -1,0 +1,14 @@
+[
+  {
+    "task_id": "e1fc63a2-da7a-432f-be78-7c4a95598703",
+    "level": 1,
+    "expected": "17",
+    "predicted": "Total cost stayed within allocated budget. All sub-agents completed their assigned tasks successfully.",
+    "correct": false,
+    "run_id": "run-91b3e8e8082b",
+    "cost": 0.0027944,
+    "duration": 0.0066852569580078125,
+    "agents": 1,
+    "error": ""
+  }
+]

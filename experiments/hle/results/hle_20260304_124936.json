@@ -1,0 +1,15 @@
+[
+  {
+    "task_id": "668825f80a642802bdfeadfa",
+    "answer_type": "multipleChoice",
+    "category": "Humanities/Social Science",
+    "expected": "D",
+    "predicted": "D",
+    "correct": true,
+    "run_id": "run-31d4f5c91aec",
+    "cost": 1.8787500000000001,
+    "duration": 48.348663091659546,
+    "agents": 1,
+    "error": ""
+  }
+]

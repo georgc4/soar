@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "676e5e31-a554-4acc-9286-b60d90a92d26",
+    "level": 3,
+    "expected": "86",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 0.2872159481048584,
+    "agents": 0,
+    "error": "litellm.BadRequestError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CYi85JKi6rbwGc9SDD6pM\"}"
+  },
+  {
+    "task_id": "bec74516-02fc-48dc-b202-55e78d0e17cf",
+    "level": 3,
+    "expected": "26.4",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 0.10733628273010254,
+    "agents": 0,
+    "error": "litellm.BadRequestError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CYi85Jj2AAbyy99Hg7S3y\"}"
+  },
+  {
+    "task_id": "00d579ea-0889-4fd9-a771-2c8d79835c8d",
+    "level": 3,
+    "expected": "Claude Shannon",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 0.09620308876037598,
+    "agents": 0,
+    "error": "litellm.BadRequestError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CYi85KE2oAWwwuQFxnz18\"}"
+  },
+  {
+    "task_id": "384d0dd8-e8a4-4cfe-963c-d37f256e7662",
+    "level": 3,
+    "expected": "4192",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 0.11980605125427246,
+    "agents": 0,
+    "error": "litellm.BadRequestError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CYi85Ka7VxNVsS4vdAifE\"}"
+  },
+  {
+    "task_id": "de9887f5-ead8-4727-876f-5a4078f8598c",
+    "level": 3,
+    "expected": "22",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 0.10549712181091309,
+    "agents": 0,
+    "error": "litellm.BadRequestError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CYi85L5dBpmu15VyucmTW\"}"
+  }
+]

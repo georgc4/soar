@@ -1,0 +1,322 @@
+% SOAR Paper — Outline Draft (Phase 1)
+% Target venues: NeurIPS, ICML, ICLR (agent systems track)
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\title{Self-Organizing Agent Architectures: Emergent Hierarchy, Capability Synthesis, and Organizational Memory in LLM-Based Multi-Agent Systems}
+
+\author{
+  Christopher Georges \\
+  Independent Researcher \\
+  \texttt{[email]}
+}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% ABSTRACT (~250 words)
+% ============================================================================
+\begin{abstract}
+% Key points to cover:
+% 1. Problem: existing MAS frameworks fix at least one of: topology, tools, eval criteria
+% 2. Contribution: SOAR co-adapts all three at runtime under resource constraints
+% 3. Method: four primitives + capability engine + critic-discovery loop + org memory
+% 4. Results: different goals produce different topologies; org memory reduces cost/time 30%+
+% 5. Significance: first system evaluated on real-world tasks, not benchmarks
+
+[DRAFT] We present SOAR (Self-Organizing Agent Runtime), a runtime architecture
+for LLM-based multi-agent systems where organizational topology, tool
+capabilities, and evaluation criteria are co-adapted at runtime under resource
+constraints. Unlike prior work that holds at least one of these variables
+fixed, SOAR's agents dynamically spawn sub-agents, synthesize tools when
+capabilities are missing, and restructure their organization based on critic
+feedback --- all within budget and depth constraints. We introduce a closed
+evaluation loop connecting three self-modification channels: tool synthesis
+(build what you need), organizational restructuring (change the team), and
+quality-driven capability discovery (identify problems and acquire solutions).
+We further introduce organizational memory, which stores and retrieves
+successful agent topologies indexed by goal similarity, enabling transfer
+across tasks. Experiments on three real-world task domains --- business
+automation, literature review, and trading strategy development --- demonstrate
+that (1) different goals produce structurally different emergent hierarchies,
+(2) organizational memory reduces cost and completion time by [X]\% on
+repeated goal types, and (3) the critic-discovery loop resolves capability
+gaps that would cause fixed-tool systems to fail. To our knowledge, SOAR is
+the first multi-agent system to combine emergent organization, runtime tool
+synthesis, and self-evaluation on real-world tasks under resource governance.
+\end{abstract}
+
+% ============================================================================
+% 1. INTRODUCTION (1.5 pages)
+% ============================================================================
+\section{Introduction}
+
+% P1: The promise and current state of LLM-based multi-agent systems
+% - MAS can decompose complex goals into subtasks handled by specialized agents
+% - Existing frameworks (CrewAI, AutoGen, Agno) require human-defined topologies
+% - Recent work (G-Designer, ADAS, AgentConductor) shows emergent org is possible
+
+% P2: The gap — no system co-adapts all three axes
+% - Table 1 (comparison matrix): emergent org, tool synthesis, self-eval, org memory, resource gov, real tasks
+% - Every system holds at least one fixed
+% - The missing piece: the closed loop connecting eval → capability → org restructuring
+
+% P3: Our contribution — SOAR
+% - Four primitives (spawn/delegate/observe/kill) as the only organizational building blocks
+% - Capability engine: runtime tool synthesis triggered by critic failures
+% - Organizational memory: topology snapshots indexed by goal embedding
+% - Resource governor: budget/depth/agent constraints at the runtime level
+% - The key insight: the agent graph is the output, not the input
+
+% P4: Results preview
+% - Different goals → different topologies (structural diversity metric)
+% - Org memory → 30%+ reduction on repeat goals
+% - Critic-discovery loop catches gaps that fixed-tool systems miss
+% - Evaluated on real-world tasks, not benchmarks
+
+% P5: Paper organization
+% - Section 2: related work; Section 3: method; Section 4: experiments; Section 5: results; Section 6: discussion
+
+% ============================================================================
+% 2. RELATED WORK (1.5 pages)
+% ============================================================================
+\section{Related Work}
+
+\subsection{Emergent Organization in Multi-Agent Systems}
+% G-Designer: GNN-based topology generation, benchmark-only
+% AgentConductor: RL-trained DAG generation, benchmark-only
+% MASS: interleaved topology + prompt optimization, benchmark-only
+% HiVA: Bayesian self-organized hierarchy, benchmark-only
+% FIRMHIVE: recursive tree of agents
+% Organized-LLM-Agents: emergent leadership via Criticize-Reflect
+% MAS-ZERO: inference-time MAS design
+% Key gap: all are benchmark-only, none combine with tool synthesis
+
+\subsection{Architecture Search for Agent Systems}
+% ADAS: meta-agent search with archive, design-time not runtime
+% AgentBreeder: evolutionary scaffold search
+% AgentSquare: modularized agent search
+% EvoMAS: evolutionary MAS generation
+% ARG-Designer: autoregressive graph generation
+% MaAS: agentic supernet
+% Key gap: offline search, not runtime adaptation
+
+\subsection{Tool Synthesis and Skill Libraries}
+% Voyager: skill library with compositional memory (Minecraft only)
+% LATM: LLMs as Tool Makers
+% Key gap: not integrated with organizational discovery
+
+\subsection{Self-Evaluation and Reflection}
+% Reflexion: verbal reinforcement learning
+% Agent-as-a-Judge: agentic evaluation frameworks
+% Key gap: evaluation doesn't trigger capability acquisition
+
+\subsection{Memory in Multi-Agent Systems}
+% G-Memory: hierarchical graph memory
+% Agent Workflow Memory: reusable workflow patterns
+% Key gap: no system stores organizational topologies for retrieval
+
+\subsection{Resource Management}
+% AIOS: agent OS with scheduling and resource management
+% Key gap: not integrated with self-organization
+
+% ============================================================================
+% 3. METHOD (3-4 pages)
+% ============================================================================
+\section{Method}
+
+\subsection{Overview}
+% Figure 1: SOAR architecture diagram
+% - Agent tree with primitives
+% - Capability engine (tool synthesis)
+% - Critic layer (evaluation + discovery trigger)
+% - Organizational memory (snapshot/retrieve)
+% - Resource governor (budget/depth/agents)
+% The closed loop: agent output → critic → fail → capability engine → new tool → re-evaluate
+
+\subsection{Core Primitives}
+% spawn(role, goal, tools, budget) → agent_id
+% delegate(agent_id, task) → task_id
+% observe(agent_id) → AgentObservation
+% kill(agent_id) → KillResult
+% Runtime enforcement: depth, count, budget constraints
+% Key design decision: constraints enforced at runtime, not by LLM
+
+\subsection{Agent Execution Loop}
+% Algorithm 1: The agent loop
+% 1. Receive goal
+% 2. Query org memory for similar past topologies
+% 3. Tool-use loop (model-agnostic via LiteLLM)
+% 4. Critic evaluation
+% 5. Retry / capability discovery / escalation
+
+\subsection{Capability Engine}
+% Generalized from Hive's capability_agent.py
+% Pipeline: search → evaluate → generate wrapper → validate → register
+% Integration lessons: learning from past successes/failures
+% Any agent can invoke, not just root
+
+\subsection{Critic Layer}
+% Task-type-specific rubrics (code, prose, data, research)
+% The critic → capability discovery trigger
+% Safeguards: max discoveries, max re-evaluations
+% Honest limitation: LLMs judging LLM output
+
+\subsection{Organizational Memory}
+% OrgSnapshot: topology + embedding + outcome + reflections
+% Save after every run
+% Retrieve via cosine similarity at run start
+% "Adopt or adapt" prompt injection
+% Key contribution: explicit blueprint storage, not learned statistical patterns
+
+\subsection{Resource Governor}
+% Budget cascading: parent → child allocation
+% Cost estimation before dispatch
+% Health tracking: rolling window + circuit breaker
+% Budget-aware model routing
+
+\subsection{Model Router}
+% Task-type classification → model tier
+% Depth-based fallback
+% Budget-aware downgrade
+
+% ============================================================================
+% 4. EXPERIMENTAL SETUP (1.5 pages)
+% ============================================================================
+\section{Experimental Setup}
+
+\subsection{Task Domains}
+% 1. Business automation: "make $1000 this month"
+%    - Requires: web research, content creation, API integrations, marketing
+%    - Expected: deep hierarchy, multiple tool syntheses
+% 2. Literature review: "write a literature review on [topic]"
+%    - Requires: paper search, reading, synthesis, citation
+%    - Expected: wide hierarchy, research-heavy
+% 3. Trading strategy: "build and backtest a momentum trading strategy"
+%    - Requires: data retrieval, code generation, backtesting, analysis
+%    - Expected: linear pipeline, code-heavy
+
+\subsection{Baselines}
+% 1. Fixed hierarchy (Hive): Board → CEO → Agent, same tools
+% 2. Flat agent: single agent with all tools, no hierarchy
+% 3. Human-designed crew: manually specified topology per task (CrewAI-style)
+
+\subsection{Metrics}
+% - Completion rate: did the system produce a valid output?
+% - Total cost (USD): LLM API spend
+% - Completion time: wall-clock seconds
+% - Organizational efficiency: cost per completed task
+% - Org memory benefit: second-run improvement (cost + time reduction)
+% - Tool discovery rate: capabilities synthesized per run
+% - Structural diversity: topological distance between goals' emergent hierarchies
+% - Quality scores: per-critic-type aggregated scores
+
+\subsection{Implementation Details}
+% - Models: Claude Opus/Sonnet/Haiku (primary), GPT-4o (cross-model validation)
+% - LiteLLM for model abstraction
+% - Semaphore-bounded parallelism (5 concurrent LLM calls)
+% - SQLite for persistence
+% - Budget: $30 per experimental run
+
+% ============================================================================
+% 5. RESULTS (2 pages)
+% ============================================================================
+\section{Results}
+
+\subsection{Emergent Topologies Differ by Goal}
+% Figure 2: Agent trees for each of the 3 task domains
+% Table 2: Structural metrics (depth, breadth, agent count, role diversity)
+% Key finding: business → deep hierarchy; research → wide; trading → linear pipeline
+
+\subsection{Organizational Memory Enables Transfer}
+% Table 3: First-run vs second-run metrics (cost, time, agents spawned)
+% Figure 3: Cost/time reduction curves over repeated runs
+% Key finding: 30%+ reduction on same goal type; partial transfer to similar goals
+
+\subsection{The Closed Loop Resolves Capability Gaps}
+% Table 4: Tasks that required tool synthesis to complete
+% Comparison: same tasks with fixed tool set → failure rate
+% Key finding: critic-discovery loop enables completion of tasks impossible with fixed tools
+
+\subsection{Resource Governance Maintains Constraints}
+% All runs stayed within budget
+% Circuit breaker prevented runaway spending on broken agents
+% Budget-aware routing reduced cost vs. uniform model assignment
+
+\subsection{Comparison with Baselines}
+% Table 5: SOAR vs fixed hierarchy vs flat agent vs human-designed
+% Cost, time, completion rate, quality across all 3 domains
+
+% ============================================================================
+% 6. DISCUSSION (1 page)
+% ============================================================================
+\section{Discussion}
+
+\subsection{Limitations}
+% 1. Critics are LLMs judging LLM output — catches measurable failures, not subtle ones
+% 2. Org memory helps on repeat goals but not novel goals
+% 3. Foundation companies incorporating agentic patterns → shelf life uncertainty
+% 4. Small-scale experiments (3 domains, limited runs) — not a large benchmark suite
+% 5. Real-world tasks are harder to reproduce/standardize than benchmarks
+
+\subsection{The Self-Design Observation}
+% During SOAR's design, the human designer missed model routing
+% A critic checking against "resource governance" would have caught this
+% The system would be better at designing itself than we were at designing it
+% Validates the thesis: self-evaluation loops catch gaps top-down planners miss
+
+\subsection{Broader Impact}
+% Autonomous agents with tool synthesis and self-organization raise safety concerns
+% Resource governor as a safety mechanism (budget limits, depth limits)
+% Organizational memory as transparency (full topology logged and retrievable)
+% Not a replacement for human oversight — a tool that operates within constraints
+
+\subsection{Future Work}
+% Learned model routing (v2) from org memory
+% Cross-run tool sharing and curation
+% Adversarial critic patterns (agent argues against its own output)
+% Larger-scale experiments with more goal types
+% Integration with native sub-agent capabilities as they emerge from foundation companies
+
+% ============================================================================
+% 7. CONCLUSION (~200 words)
+% ============================================================================
+\section{Conclusion}
+% Restate contribution: first system to co-adapt topology, tools, and eval at runtime
+% Key results: emergent diversity, org memory transfer, capability gap resolution
+% Significance: evaluated on real-world tasks, not benchmarks
+% The agent graph is the output, not the input
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ============================================================================
+% APPENDIX
+% ============================================================================
+\appendix
+
+\section{Full Agent Trees from Experiments}
+% Detailed topology dumps for each experimental run
+
+\section{Synthesized Tools}
+% List of tools the capability engine built during experiments
+
+\section{Critic Rubrics}
+% Full rubric definitions for each output type
+
+\section{Prompt Templates}
+% System prompts for root agent, spawned agents, critics, capability engine
+
+\end{document}

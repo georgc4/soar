@@ -1,0 +1,54 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Data (runtime outputs, not source)
+data/
+experiments/results/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.pdf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc generated files from previous experiments
+COMPLETION_REPORT.txt
+PROJECT_COMPLETION_REPORT.txt
+FLOWCHART.txt
+QUICK_REFERENCE.txt
+STRATEGY_FLOWCHART.txt
+STRATEGY_SUMMARY.txt
+momentum_strategy_backtest.py
+momentum_strategy_plan.md
+momentum_strategy_quick_ref.txt
+momentum_trading_strategy_plan.md
+sp500_momentum_strategy.md
+strategy_quick_reference.txt
+online_income_methods.md
+literature_review.md
+literature_review.txt
+multi_agent_llm_research_summary.md
+emergent_organization_papers_2024_2025.md

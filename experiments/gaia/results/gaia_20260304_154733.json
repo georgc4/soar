@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "676e5e31-a554-4acc-9286-b60d90a92d26",
+    "level": 3,
+    "expected": "86",
+    "predicted": "to your question.",
+    "correct": false,
+    "run_id": "single-676e5e31",
+    "cost": 0.07905300000000001,
+    "duration": 27.56707501411438,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "00d579ea-0889-4fd9-a771-2c8d79835c8d",
+    "level": 3,
+    "expected": "Claude Shannon",
+    "predicted": "your question, I would need to:",
+    "correct": false,
+    "run_id": "single-00d579ea",
+    "cost": 0.10677600000000001,
+    "duration": 34.77266597747803,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "384d0dd8-e8a4-4cfe-963c-d37f256e7662",
+    "level": 3,
+    "expected": "4192",
+    "predicted": "",
+    "correct": false,
+    "run_id": "",
+    "cost": 0.0,
+    "duration": 187.28326296806335,
+    "agents": 0,
+    "error": "Tool-use loop exceeded 30 iterations"
+  },
+  {
+    "task_id": "de9887f5-ead8-4727-876f-5a4078f8598c",
+    "level": 3,
+    "expected": "22",
+    "predicted": "your question, I would need to:",
+    "correct": false,
+    "run_id": "single-de9887f5",
+    "cost": 0.053118,
+    "duration": 22.126272916793823,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "983bba7c-c092-455f-b6c9-7857003d48fc",
+    "level": 3,
+    "expected": "mice",
+    "predicted": "this specific question. The question requires:",
+    "correct": false,
+    "run_id": "single-983bba7c",
+    "cost": 0.060441,
+    "duration": 23.54452610015869,
+    "agents": 1,
+    "error": ""
+  }
+]

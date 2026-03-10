@@ -1,0 +1,28 @@
+[
+  {
+    "task_id": "mock_em_001",
+    "answer_type": "exactMatch",
+    "category": "mathematics",
+    "expected": "129",
+    "predicted": "on a line starting with 'ANSWER: ' followed by ONLY the answer value (no explanation).",
+    "correct": false,
+    "run_id": "run-206492eb0101",
+    "cost": 0.008352,
+    "duration": 0.016546964645385742,
+    "agents": 4,
+    "error": ""
+  },
+  {
+    "task_id": "mock_mc_001",
+    "answer_type": "multipleChoice",
+    "category": "chemistry",
+    "expected": "B",
+    "predicted": "on a line starting with 'ANSWER: ' followed by ONLY the ans",
+    "correct": false,
+    "run_id": "run-7712b2e9dd0a",
+    "cost": 0.0072456,
+    "duration": 0.005939006805419922,
+    "agents": 4,
+    "error": ""
+  }
+]

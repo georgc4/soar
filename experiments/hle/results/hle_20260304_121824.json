@@ -1,0 +1,41 @@
+[
+  {
+    "task_id": "mock_em_001",
+    "answer_type": "exactMatch",
+    "category": "mathematics",
+    "expected": "129",
+    "predicted": "on a line starting with 'ANSWER: ' followed by ONLY the answer value (no explanation).",
+    "correct": false,
+    "run_id": "single-mock_em_",
+    "cost": 0.0008144,
+    "duration": 0.001558065414428711,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "mock_mc_001",
+    "answer_type": "multipleChoice",
+    "category": "chemistry",
+    "expected": "B",
+    "predicted": "on a line starting with 'ANSWER: ' followed by ONLY the ans",
+    "correct": false,
+    "run_id": "single-mock_mc_",
+    "cost": 0.0006144,
+    "duration": 7.390975952148438e-05,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "mock_em_002",
+    "answer_type": "exactMatch",
+    "category": "computer science & ai",
+    "expected": "1966",
+    "predicted": "on a line starting with 'ANSWER: ' followed by ONLY the answer value (no explanation).",
+    "correct": false,
+    "run_id": "single-mock_em_",
+    "cost": 0.0007408,
+    "duration": 2.6226043701171875e-05,
+    "agents": 1,
+    "error": ""
+  }
+]

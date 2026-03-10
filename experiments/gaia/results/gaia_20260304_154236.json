@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "676e5e31-a554-4acc-9286-b60d90a92d26",
+    "level": 3,
+    "expected": "86",
+    "predicted": "80",
+    "correct": false,
+    "run_id": "run-7500a5cc97ff",
+    "cost": 0.29525100000000004,
+    "duration": 190.9646201133728,
+    "agents": 5,
+    "error": ""
+  },
+  {
+    "task_id": "00d579ea-0889-4fd9-a771-2c8d79835c8d",
+    "level": 3,
+    "expected": "Claude Shannon",
+    "predicted": "in the format \"First name Last name\".",
+    "correct": false,
+    "run_id": "run-0eeee896c090",
+    "cost": 0.25147200000000003,
+    "duration": 78.72072291374207,
+    "agents": 3,
+    "error": ""
+  },
+  {
+    "task_id": "384d0dd8-e8a4-4cfe-963c-d37f256e7662",
+    "level": 3,
+    "expected": "4192",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-d76b3b84a55c",
+    "cost": 0.0,
+    "duration": 13.102491855621338,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "de9887f5-ead8-4727-876f-5a4078f8598c",
+    "level": 3,
+    "expected": "22",
+    "predicted": "486",
+    "correct": false,
+    "run_id": "run-e975d0c64111",
+    "cost": 0.697068,
+    "duration": 255.41371989250183,
+    "agents": 4,
+    "error": ""
+  },
+  {
+    "task_id": "983bba7c-c092-455f-b6c9-7857003d48fc",
+    "level": 3,
+    "expected": "mice",
+    "predicted": "Unable to complete research due to web search tool failure",
+    "correct": false,
+    "run_id": "run-22a8acf570c0",
+    "cost": 0.22561199999999998,
+    "duration": 49.21626424789429,
+    "agents": 4,
+    "error": ""
+  }
+]

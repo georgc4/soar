@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "676e5e31-a554-4acc-9286-b60d90a92d26",
+    "level": 3,
+    "expected": "86",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-1a76236a78c2",
+    "cost": 0.0,
+    "duration": 0.8829472064971924,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "00d579ea-0889-4fd9-a771-2c8d79835c8d",
+    "level": 3,
+    "expected": "Claude Shannon",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-f5183bc0d780",
+    "cost": 0.0,
+    "duration": 0.20632290840148926,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "384d0dd8-e8a4-4cfe-963c-d37f256e7662",
+    "level": 3,
+    "expected": "4192",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-12689de19383",
+    "cost": 0.0,
+    "duration": 0.2983851432800293,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "de9887f5-ead8-4727-876f-5a4078f8598c",
+    "level": 3,
+    "expected": "22",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-7252687b417c",
+    "cost": 0.0,
+    "duration": 0.19097900390625,
+    "agents": 1,
+    "error": ""
+  },
+  {
+    "task_id": "983bba7c-c092-455f-b6c9-7857003d48fc",
+    "level": 3,
+    "expected": "mice",
+    "predicted": "",
+    "correct": false,
+    "run_id": "run-b9861db9686a",
+    "cost": 0.0,
+    "duration": 0.331068754196167,
+    "agents": 1,
+    "error": ""
+  }
+]
